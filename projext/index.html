@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LICH AUTO - Объединенный сайт</title>
+  <style>
+    /* ------------------------------------- */
+    /* *** ОБЩИЕ СТИЛИ (Из всех 4 файлов) *** */
+    /* ------------------------------------- */
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f9f9f9;
+    }
+
+    header {
+      background: black;
+      color: white;
+      padding: 10px 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+
+    }
+
+    header div {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .nav-banner {
+      background-color: #ffffff;
+      color: #000000;
+      padding: 20px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 25px;
+      font-weight: bold;
+    }
+
+    .nav-menu {
+      display: flex;
+      gap: 30px;
+    }
+
+    .nav-menu a {
+      color: #000000;
+      text-decoration: none;
+      font-size: 15px;
+    }
+
+    .nav-menu a:hover {
+      text-decoration: underline;
+    }
+
+      .btn {
+        display: block;
+        text-align: center;
+        margin: -10px auto;
+        padding: 10px 20px;
+        background: white;
+        border: 1px solid black;
+        border-radius: 20px;
+        cursor: pointer;
+        font-size: 16px;
+        transition: 0.3s;
+        width: fit-content;
+    }
+
+    .btn:hover {
+      background: black;
+      color: white;
+    }
+
+
+    /* ------------------------------------- */
+    /* *** СТИЛИ SPA (Управление видимостью) *** */
+    /* ------------------------------------- */
+    /* По умолчанию скрываем все секции, кроме главной */
+    section {
+      display: none;
+      min-height: 70vh;
+    }
+
+    /* ------------------------------------- */
+    /* *** СТИЛИ ГЛАВНОЙ СТРАНИЦЫ (#main-page) *** */
+    /* ------------------------------------- */
+    .hero {
+      height: 400px;
+      display: flex;
+      align-items: center;
+      color: #fff;
+      font-size: 20px;
+      padding-left: 25px;
+      background: 
+        linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+        url("../img/hero-background.jpeg") no-repeat center/cover;
+    }
+
+    .hero-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .hero-text h1 {
+      font-size: 36px;
+      margin: 2;
+      line-height: 1;
+    }
+
+    .hero-text p{
+      margin: 2px 0;
+      line-height: 1.2;
+    }
+
+    .car-search{
+      width:100%;
+      margin: 0;
+      padding: 30px 20px;
+      background: #dadada
+      border-top: 2px solid #eee;
+      text-align: center;
+    }
+
+    .car-search h3{
+      margin-bottom: 20px;
+    }
+
+    .car-search form{
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .car-search input{
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 16px;
+      outline: none;
+      transition: 0.2s;
+    }
+
+    .car-search input:focus{
+      border-color: black;
+    }
+
+    .car-search button{
+      padding: 12px;
+      background: black;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .car-search button:hover{
+      background: #333;
+    }
+    
+    /* ------------------------------------- */
+    /* *** СТИЛИ КАТАЛОГА (#cars-catalog) *** */
+    /* ------------------------------------- */
+    .cars {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      max-width: 1100px;
+      margin: auto;
+      padding: 20px;
+    }
+
+    .card {
+      position: relative; /* важно для подсказки */
+      background: white;
+      border-radius: 8px;
+      overflow: visible;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      transition: transform 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .card-content {
+      padding: 15px;
+    }
+
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+    }
+
+    .card p {
+      margin: 0;
+      color: #555;
+      font-size: 14px;
+    }
+
+    /* Подсказка с данными автомобиля */
+    .card::after {
+      content: attr(data-code);
+      position: absolute;
+      bottom: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(0,0,0,0.8);
+      color: #fff;
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 13px;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+    }
+
+    .card:hover::after {
+      opacity: 1;
+    }
+
+    .btn {
+      display: block;
+      text-align: center;
+      margin: -15;
+      padding: 10px 20px;
+      background: white;
+      border: 1px solid black;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: 0.3s;
+      width: fit-content;
+    }
+
+    .btn:hover {
+      background: black;
+      color: white;
+    }
+    /* ------------------------------------- */
+    /* *** СТИЛИ РЕГИСТРАЦИИ (#registration-form) *** */
+    /* ------------------------------------- */
+    .registration{
+      width:100%;
+      margin: 0;
+      padding: 30px 20px;
+      background: #dadada
+      border-top: 2px solid #eee;
+      text-align: center;
+    }
+
+    .registration h3{
+      margin-bottom: 20px;
+    }
+
+    .registration form{
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      align-items: center;
+    }
+
+    .registration input{
+      padding: 6px;
+      border: 1px solid #8c8c8c;
+      border-radius: 6px;
+      font-size: 14px;
+      outline: none;
+      transition: 0.2s;
+      width: 300px;
+      text-align: center;
+      margin-bottom: 12px;
+      padding: 6px;
+      width: 250px;
+    }
+
+    .registration input:focus{
+      border-color: black;
+    }
+
+    .registration button{
+      padding: 12px;
+      background: black;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .registration button:hover{
+      background: #333;
+    }
+
+    .footer-banner{
+      background: #e9e9e9;
+      color:#000;
+      text-align: center;
+      padding: 2px 1px;
+      font-size: 14px;
+    }
+    /* ------------------------------------- */
+    /* *** СТИЛИ ЛИЧНОГО КАБИНЕТА (#personal-account) *** */
+    /* ------------------------------------- */
+        .debil{
+          font-size: 30px;
+          font-weight: medium;
+          color:#000000;
+          text-align: center;
+          margin: 15px;
+        }
+
+        /* Контейнер для левой колонки + истории */
+        .profile-container{
+          display: flex;
+          gap: 15px; /* расстояние между колонкой и history */
+          margin: 20px;
+          align-items: flex-start;
+        }
+
+        /* Левая колонка (фото + инфо) */
+        .left-column {
+          display: flex;
+          flex-direction: column;
+          gap: 15px;
+          width: 200px;
+        }
+
+        .user-card{
+          border: 1px solid #ccc;
+          border-radius: 8px;
+          box-shadow: 0 2px 5px rgba(0, 0, 0, 1);
+          overflow: hidden;
+          text-align: center;
+          font-family: Arial, sans-serif;
+        }
+
+        .user-card img{
+          width: 100%;
+          display: block;
+        }
+
+        .user-card .caption{
+          padding: 10px;
+          background-color: #f9f9f9;
+          font-size: 14px;
+          color: #333;
+        }
+
+        .user-info{
+          border: 1px solid #ccc;
+          border-radius: 8px;
+          box-shadow: 0 2px 5px rgba(0, 0, 0, 1);
+          overflow: hidden;
+          text-align: justify;
+          font-family: Arial, sans-serif;
+          padding: 10px;
+        }
+
+        .user-info p{
+          margin: 5px;
+          line-height: 1.3;
+        }
+
+        .history{
+          flex: 1; 
+          padding: 15px;
+          border: 1px solid #ddd;
+          border-radius: 8px;
+          background: #f0f0f0;
+        }
+
+        .history p{
+          margin: 5px;
+          line-height: 1.3;
+          padding: 10px;
+          background-color: #f9f9f9;
+          font-size: 14px;
+          color: #333;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div>📞 +7(880)-555-35-35</div>
+    <div>📍 г.Ростов-на-Дону, ул.Сваги,88</div>
+    <div>🕒 Пн-Сб: 10:00–19:00, Вс: 11:00–18:00</div>
+  </header>
+
+  <div class="nav-banner">
+    <div class="logo">LICH AUTO</div>
+    <div class="nav-menu">
+      <a href="#main-page">Главная страница</a>
+      <a href="#cars-catalog">Автомобили</a>
+      <a href="#">Расчёт стоимости</a>
+      <a href="#personal-account">Вход</a>
+      <a href ="#registration-form" class="btn">Записаться на тест-драйв</a>
+    </div>
+  </div>
+
+
+  <section id="main-page">
+    <div class="hero">
+      <div class="hero-text">
+        <div class="stars">⭐⭐⭐⭐⭐</div>
+        <h1>ПРЕМИУМ АВТОМОБИЛИ <br> В РОСТОВЕ-НА-ДОНУ</h1>
+        <p>∘ Можно выкупить</p>
+        <p>∘ Большой парк в наличии</p>
+        <p>∘ Легковые и коммерческие авто</p>
+      </div>
+    </div>
+    
+    <div class="car-search">
+      <h3>Подобрать машину</h3>
+      <form>
+        <input type="text" placeholder="Введите название (например, Kia, VW, Hyundai)">
+        <input type="text" placeholder="Введите характеристики (например, кроссовер, автомат)">
+        <button type="submit">Подобрать</button>
+      </form>
+    </div>
+  </section>
+
+  <section id="cars-catalog">
+    <h2>Наши автомобили</h2>
+
+    <div class="cars">
+      <div class="card" data-code="HY-CR-2021, Hyundai Creta, 1 350 000₽, прокат от 2000₽, автомат">
+        <img src="https://avatars.mds.yandex.net/get-autoru-vos/2057430/05426862fe4193c7cfc76bf0ff943c92/1200x900" alt="Hyundai Creta">
+        <div class="card-content">
+          <h3>Hyundai Creta</h3>
+          <p>Надёжный партнер с большим будущим</p>
+        </div>
+      </div>
+      <div class="card" data-code="VW-TG-2020, VW Tiguan, 2 000 000₽, прокат от 3000₽, автомат">
+        <img src="https://a.d-cd.net/hyiOsBmyPPV3bo8LkVhBRYuEkxM-1920.jpg" alt="VW Tiguan">
+        <div class="card-content">
+          <h3>VW Tiguan</h3>
+          <p>Лидер европейского рынка среди семейных автомобилей</p>
+        </div>
+      </div>
+      <div class="card" data-code="DG-CH-2019, Dodge Challenger, 3 500 000₽, прокат от 5000₽, автомат">
+        <img src="https://img-s-msn-com.akamaized.net/tenant/amp/entityid/AA1vD8mk.img?w=1920&h=1080&m=4&q=79" alt="Dodge Challenger">
+        <div class="card-content">
+          <h3>Dodge Challenger</h3>
+          <p>Футуристичный дизайн и бесконечная брутальность</p>
+        </div>
+      </div>
+      <div class="card" data-code="VW-PL-2022, VW Polo NEW, 1 250 000₽, прокат от 1800₽, автомат">
+        <img src="https://www.carscoops.com/wp-content/uploads/2020/02/2020-VW-Polo-Sedan-Russia-spec-0.jpg" alt="VW Polo NEW">
+        <div class="card-content">
+          <h3>VW Polo NEW</h3>
+          <p>Новейший и дорожайший Volkswagen Polo</p>
+        </div>
+      </div>
+      <div class="card" data-code="KI-SP-2022, Kia Sportage, 1 650 000₽, прокат от 2500₽, автомат">
+        <img src="https://i.ytimg.com/vi/Ft00T2w2lTk/maxresdefault.jpg" alt="Kia Sportage NEW">
+        <div class="card-content">
+          <h3>Kia Sportage NEW</h3>
+          <p>Новейший партнер: Sportage</p>
+        </div>
+      </div>
+      <div class="card" data-code="HV-JL-2023, Haval Jolion, 2 100 000₽, прокат от 4000₽, автомат">
+        <img src="https://avatars.mds.yandex.net/get-taxi-fleet-posting/12730696/ac558cab-ddf0-4f8f-aeba-c17bf810903a/marketplace-1160x724" alt="Haval Jolion">
+        <div class="card-content">
+          <h3>Haval Jolion</h3>
+          <p>Удобный для большой семьи Haval Jolion</p>
+        </div>
+      </div>
+    </div>
+    <a href="#" class="btn">Посмотреть все</a>
+  </section>
+
+  <section id="registration-form">
+    <div class="registration">
+        <h2>Форма регистрации</h2>
+      <form action="register.php" method="post">
+        <label>ФИО полностью:</label><br>
+        <input type="text" name="fullname" required><br><br>
+
+        <label>Телефон:</label>
+        <input type="tel" name="phone" required><br><br>
+
+        <label>Адрес:</label>
+        <input type="text" name="address" required><br><br>
+
+        <label>Серия и номер паспорта:</label>
+        <input type="text" name="passport_series" required><br><br>
+
+        <label>Выдан:</label>
+        <input type="text" name="passport_issued" required><br><br>
+
+        <button type="submit">Зарегистрироваться</button>
+      </form>       
+    </div>
+
+    <div class="footer-banner">
+      <p>© 2025 LICH AUTO -- Все права защищены</p>
+      <p>📍 г.Ростов-на-Дону | 📞 +7 (800) 555-35-35</p>
+    </div>
+  </section>
+
+
+  <section id="personal-account">
+    <div class="info">
+      <div class="debil">Личный кабинет</div>
+    </div>
+
+    <div class="profile-container">
+        <div class="left-column">
+            <div class="user-card">
+                <img src="https://media.istockphoto.com/id/485190262/tr/foto%C4%9Fraf/unknown-male-person-silhouette.jpg?s=1024x1024&w=is&k=20&c=gdF221js7CSFAjSkaT100N6kTi1CWAUlBo0fNqSiW34=" alt="Фотография пользователя">
+                <div class="caption">Фотография пользователя</div>
+            </div>
+
+            <div class="user-info">
+              <p>ФИО</p>
+              <p>Номер телефона</p>
+              <p>Паспортные данные</p>
+              <p>Код клиента</p>
+              <p>Адрес проживания</p>
+            </div>
+        </div>
+
+        <div class="history">
+          <h3>Информация о раннее выданных автомобилях</h3>
+          <b>Код автомобиля</b>
+          <b>Код клиента</b>
+          <b>Дата выдачи</b>
+          <b>Дата возврата</b>
+        </div>
+    </div>
+  </section>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const sections = document.querySelectorAll('section');
+        // Собираем все ссылки, которые ведут на внутренние ID
+        const navLinks = document.querySelectorAll('.nav-menu a, .navigation-menu a');
+        
+        // Функция для отображения нужной секции
+        const showSection = (sectionId) => {
+            sections.forEach(section => {
+                // Скрываем все секции
+                section.style.display = 'none';
+            });
+            
+            // Определяем, какую секцию показать
+            const targetId = sectionId.split('#')[1];
+            const targetSection = document.getElementById(targetId);
+            
+            if (targetSection) {
+                targetSection.style.display = 'block';
+            } else {
+                // Если ID не найден (например, "Расчёт стоимости"), показываем главную
+                document.getElementById('main-page').style.display = 'block';
+            }
+
+            // Скроллим вверх при переходе на новую "страницу"
+            window.scrollTo(0, 0);
+        };
+
+        // Обработчик кликов по ссылкам
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                const href = link.getAttribute('href');
+                if (href && href.startsWith('#')) {
+                    e.preventDefault(); 
+                    showSection(href);
+                } else if (link.textContent.trim() === 'Расчёт стоимости' || href === '#') {
+                    // Обработка заглушки "Расчёт стоимости"
+                    e.preventDefault();
+                    showSection('#main-page'); 
+                }
+            });
+        });
+
+        // Инициализация: показываем главную страницу при загрузке
+        const initialHash = window.location.hash || '#main-page';
+        showSection(initialHash);
+    });
+  </script>
+
+</body>
+</html>
